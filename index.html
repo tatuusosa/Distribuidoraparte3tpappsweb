@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distribuidora Luna | Inicio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="imagenes/logoL.jpeg" type="image/png" />
+</head>
+<body>
+
+  <!-- 🔹 HEADER -->
+  <header class="main-header">
+    <div class="header-flex">
+      <div class="logo">
+        <a href="index.html">
+          <img src="imagenes/logoL.jpeg" alt="Distribuidora Luna" />
+        </a>
+      </div>
+      <nav class="navbar">
+        <ul>
+          <li><a href="index.html" class="activo">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="carrito.html">Carrito</a></li>
+          <li><a href="https://maps.app.goo.gl/uBxiRL9WErmYsEJV6" target="_blank">Ubicación 📍</a></li>
+        </ul>
+      </nav>
+      <a href="carrito.html" class="btn-carrito">🛒 Carrito <span id="carritoCantidad">(0)</span></a>
+    </div>
+  </header>
+
+  <!-- 🔸 SECCIÓN BIENVENIDA -->
+  <section class="inicio">
+    <img src="imagenes/logoL.jpeg" alt="Logo" class="logo-animado" />
+    <h1>¡Bienvenidos a Distribuidora Luna!</h1>
+    <p>Somos una distribuidora mayorista de golosinas, bebidas, galletitas y más, llevando productos de calidad a tu negocio 💼</p>
+
+    <div class="botones">
+      <a href="productos.html" class="btn-1">Ver Productos</a>
+      <a href="https://wa.me/543549528413?text=Hola!%20Quiero%20hacer%20un%20pedido%20a%20Distribuidora%20Luna" target="_blank" class="btn-2">📲 Confirmar por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- 🔸 ACERCA DE NOSOTROS -->
+  <section class="marcas-section">
+    <h2>Acerca de Nosotros</h2>
+    <p style="max-width: 700px; margin: 0 auto; font-size: 1rem;">
+      En <strong>Distribuidora Luna</strong> trabajamos para que los comercios de la región cuenten con los mejores productos a precios accesibles. Nos destacamos por la atención cercana, la rapidez en los pedidos y el compromiso con nuestros clientes. ¡Estamos donde vos estás!
+    </p>
+  </section>
+
+  <!-- 🚚 ZONAS DE ENTREGA -->
+  <section class="zonas-entrega">
+    <h2>🚚 Zonas de Entrega</h2>
+    <div class="zonas-contenedor">
+      <div class="zonas-lista">
+        <ul>
+          <li>📍 <strong>Cruz del Eje:</strong> Miércoles y Sábados</li>
+          <li>📍 <strong>Villa de Soto:</strong> Martes y Viernes</li>
+          <li>📍 <strong>Salsacate:</strong> Martes</li>
+          <li>📍 <strong>Taninga:</strong> Martes</li>
+          <li>📍 <strong>Serrezuela:</strong> Sábados</li>
+          <li>📍 <strong>Tulumba:</strong> Sábados</li>
+          <li>📍 <strong>Paso Viejo:</strong> Sábados</li>
+        </ul>
+      </div>
+      <div class="zonas-mapa">
+        <!-- Mapa insertado con iframe válido -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3497.565785104974!2d-64.58125412470306!3d-30.855062374574175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x943452e7f58a2b23%3A0x616a49ffb74a1344!2sDistribuidora%20Luna!5e0!3m2!1ses-419!2sar!4v1698600000000!5m2!1ses-419!2sar"
+          width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🛍️ NUESTRAS MARCAS -->
+  <section class="marcas-section">
+    <h2>Nuestras Marcas</h2>
+    <div class="marcas">
+      <img src="imagenes/descarga4.jpg" alt="Menthoplus" />
+      <img src="imagenes/descarga3.jpg" alt="Merengadas" />
+      <img src="imagenes/descarga2.png" alt="Baggio" />
+      <img src="imagenes/descarga (1).png" alt="Arcor" />
+    </div>
+  </section>
+
+  <!-- 🔹 FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Distribuidora Luna — Libertad 861, Villa de Soto | 📞 +54 3549 528413</p>
+  </footer>
+
+  <!-- 🔧 FUNCIONALIDAD CONTADOR CARRITO -->
+  <script>
+    function actualizarContadorCarrito() {
+      const contador = document.getElementById("carritoCantidad");
+      if (!contador) return;
+      const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+      const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+      contador.textContent = `(${totalItems})`;
+    }
+
+    actualizarContadorCarrito();
+  </script>
+</body>
+</html>
